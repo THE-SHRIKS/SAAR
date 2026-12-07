@@ -20,14 +20,14 @@ interface Props {
 }
 
 const { title, description, tone = "light", noindex = false } = Astro.props;
-const full = title === "SAAR" ? "SAAR: offline financial workspace, kept on your computer" : `${title} · SAAR`;
+const full = title === "SAAR" ? "SAAR | Offline financial reconciliation workspace" : `${title} · SAAR`;
 const origin = (Astro.site ?? new URL("https://saar.theshriks.space")).origin;
 const canonical = new URL(Astro.url.pathname, origin).href;
 const image = new URL("/og-image.png", origin).href;
 const segs = Astro.url.pathname.split("/").filter(Boolean);
 const graph: Record<string, unknown>[] = [
-  { "@type": "Organization", "@id": `${origin}/#organization`, name: "THE SHRIKS", url: "https://github.com/THE-SHRIKS", sameAs: ["https://github.com/THE-SHRIKS"] },
-  { "@type": "WebSite", "@id": `${origin}/#website`, url: `${origin}/`, name: "SAAR", inLanguage: "en", publisher: { "@id": `${origin}/#organization` } },
+  { "@type": "Organization", "@id": "https://www.theshriks.space/#organization", name: "THE SHRIKS", url: "https://www.theshriks.space/", sameAs: ["https://github.com/THE-SHRIKS"] },
+  { "@type": "WebSite", "@id": `${origin}/#website`, url: `${origin}/`, name: "SAAR", inLanguage: "en", publisher: { "@id": "https://www.theshriks.space/#organization" } },
   {
     "@type": "SoftwareApplication",
     "@id": `${origin}/#software`,
@@ -38,7 +38,7 @@ const graph: Record<string, unknown>[] = [
     description: "SAAR is an offline desktop workspace for financial documents, exact calculations, reconciliation and local AI. Open source and in development.",
     codeRepository: "https://github.com/THE-SHRIKS/SAAR-LokiXPiyush",
     isAccessibleForFree: true,
-    publisher: { "@id": `${origin}/#organization` },
+    publisher: { "@id": "https://www.theshriks.space/#organization" },
   },
   { "@type": "WebPage", "@id": `${canonical}#page`, url: canonical, name: full, description, inLanguage: "en", isPartOf: { "@id": `${origin}/#website` }, primaryImageOfPage: image },
 ];
