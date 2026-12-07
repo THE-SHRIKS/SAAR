@@ -20,7 +20,7 @@ interface Props {
 }
 
 const { title, description, tone = "light", noindex = false } = Astro.props;
-const full = title === "SAAR" ? "SAAR: offline financial workspace, kept on your computer" : `${title} · SAAR`;
+const full = title === "SAAR" ? "SAAR | Offline financial reconciliation workspace" : `${title} · SAAR`;
 const origin = (Astro.site ?? new URL("https://saar.theshriks.space")).origin;
 const canonical = new URL(Astro.url.pathname, origin).href;
 const image = new URL("/og-image.png", origin).href;
